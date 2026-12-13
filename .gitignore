@@ -1,0 +1,23 @@
+# RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# Raw PHAC downloads stay local. The Health Infobase data fall under the
+# Canada.ca terms (non-commercial reuse; no commercial redistribution), so the
+# site is analysis-only: no raw or copied tables in the repo.
+data-raw/
+*.rds
+
+# Quarto build files
+/.quarto/
+*_files/
+**/*.quarto_ipynb
+
+# System
+.DS_Store
+~$*
+
+# Local-only files
+notes/

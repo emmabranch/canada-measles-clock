@@ -1,0 +1,4 @@
+# Settings for the weekly GitHub Action (quarto render --profile ci).
+# Every page is re-executed so the numbers follow the latest data.
+execute:
+  freeze: false

@@ -1,0 +1,218 @@
+---
+title: "Try it"
+subtitle: "How far does measles get?"
+---
+
+One person with measles arrives in a community of 200 people. Choose how many of them are vaccinated, then press Play to see how far it spreads.
+
+This is a simple teaching model, not a forecast. It shows why measles needs very high vaccine coverage to stop spreading; it does not predict what will happen in any real place.
+
+```{=html}
+<section class="sim" id="sim" aria-labelledby="sim-title">
+  <h2 id="sim-title" class="visually-hidden">Measles spread simulation</h2>
+
+  <div class="sim-controls">
+    <label for="sim-cov" class="sim-label">People vaccinated: <strong id="sim-cov-out">90%</strong></label>
+    <input type="range" id="sim-cov" min="50" max="99" step="1" value="90">
+    <div class="sim-buttons">
+      <button type="button" class="btn btn-accent" id="sim-play">Play</button>
+      <button type="button" class="btn btn-ghost" id="sim-many">Run 20 times</button>
+    </div>
+  </div>
+
+  <div class="sim-stage" id="sim-stage">
+    <svg id="sim-dots" viewBox="0 0 400 200" role="img" aria-label="200 dots, one per person in the community"></svg>
+  </div>
+
+  <ul class="sim-key" aria-label="Key">
+    <li><span class="sim-swatch s-sus"></span>Not vaccinated</li>
+    <li><span class="sim-swatch s-vax"></span>Vaccinated</li>
+    <li><span class="sim-swatch s-inf"></span>Has measles now</li>
+    <li><span class="sim-swatch s-rec"></span>Had measles</li>
+  </ul>
+
+  <p class="sim-readout" id="sim-readout" aria-live="polite">Press Play to start.</p>
+
+  <div class="sim-many" id="sim-many-out" hidden>
+    <p class="sim-many-title">20 runs at <span id="sim-many-cov"></span> vaccinated: people who caught measles in each run</p>
+    <svg id="sim-many-bars" viewBox="0 0 400 120" role="img"></svg>
+    <p class="sim-many-sum" id="sim-many-sum" aria-live="polite"></p>
+  </div>
+</section>
+
+<script>
+(function () {
+  // ---- Model -------------------------------------------------------------
+  // Reed-Frost chain binomial in a closed community of N people.
+  // Each generation (about 12 days, one serial interval), every susceptible
+  // person escapes infection from each infectious person with probability
+  // 1 - p, where p = R0 / (N - 1). Infectious people recover after one
+  // generation. Vaccinated people are susceptible with probability 1 - VE.
+  var N = 200, R0 = 15, VE = 0.97;
+  var p = R0 / (N - 1);
+  var CELL = 20, COLS = 20;
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var svg = document.getElementById("sim-dots");
+  var cov = document.getElementById("sim-cov");
+  var covOut = document.getElementById("sim-cov-out");
+  var readout = document.getElementById("sim-readout");
+  var playBtn = document.getElementById("sim-play");
+  var stage = document.getElementById("sim-stage");
+
+  // States: 0 susceptible, 1 vaccinated (protected), 2 infectious, 3 recovered
+  var people = [], vaccinated = [], dots = [], timer = null, paused = false, gen = 0;
+
+  function newCommunity() {
+    var c = cov.value / 100;
+    people = []; vaccinated = [];
+    for (var i = 0; i < N; i++) {
+      var v = Math.random() < c;
+      vaccinated.push(v);
+      people.push(v && Math.random() < VE ? 1 : 0);
+    }
+    // The arriving case: one person, picked at random, has measles
+    people[Math.floor(Math.random() * N)] = 2;
+    gen = 0;
+  }
+
+  // 20 columns on wide screens, 10 on phones, so the dots stay a usable size
+  function layout() {
+    COLS = stage.clientWidth < 520 ? 10 : 20;
+    svg.setAttribute("viewBox", "0 0 " + COLS * CELL + " " + (N / COLS) * CELL);
+    dots.forEach(function (d, i) {
+      d.setAttribute("cx", (i % COLS) * CELL + CELL / 2);
+      d.setAttribute("cy", Math.floor(i / COLS) * CELL + CELL / 2);
+    });
+  }
+  window.addEventListener("resize", layout);
+
+  function draw() {
+    if (!dots.length) {
+      for (var i = 0; i < N; i++) {
+        var d = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        d.setAttribute("r", 7.2);
+        svg.appendChild(d); dots.push(d);
+      }
+      layout();
+    }
+    for (var j = 0; j < N; j++) {
+      var s = people[j];
+      // A vaccinated person who still caught measles keeps the infected colours
+      var cls = s === 2 ? "d-inf" : s === 3 ? "d-rec" : vaccinated[j] ? "d-vax" : "d-sus";
+      dots[j].setAttribute("class", cls);
+    }
+  }
+
+  function step(state) {
+    var inf = 0;
+    for (var i = 0; i < N; i++) if (state[i] === 2) inf++;
+    if (inf === 0) return null;
+    var escape = Math.pow(1 - p, inf), next = state.slice();
+    for (var j = 0; j < N; j++) {
+      if (state[j] === 2) next[j] = 3;
+      else if (state[j] === 0 && Math.random() > escape) next[j] = 2;
+    }
+    return next;
+  }
+
+  function count(state, k) { var n = 0; for (var i = 0; i < N; i++) if (state[i] === k) n++; return n; }
+  function total(state) { return count(state, 2) + count(state, 3); }
+
+  function say(done) {
+    var t = total(people), weeks = Math.round(gen * 12 / 7);
+    readout.innerHTML = done
+      ? "<strong>" + t + " of 200</strong> people caught measles, including the person who arrived with it." +
+        (t === 1 ? " It did not spread." : " The outbreak lasted about " + weeks + " weeks.")
+      : "<strong>" + t + "</strong> people have caught measles so far (about " + weeks + " weeks in).";
+  }
+
+  function tick() {
+    if (paused) return;
+    var next = step(people);
+    if (!next) { stop(); say(true); return; }
+    people = next; gen++; draw();
+    if (count(people, 2) === 0) { stop(); say(true); } else say(false);
+  }
+
+  function stop() { clearInterval(timer); timer = null; playBtn.textContent = "Play again"; }
+
+  function play() {
+    stop(); newCommunity(); draw();
+    if (reduce) {             // no animation: jump straight to the end
+      var next;
+      while ((next = step(people))) { people = next; gen++; }
+      draw(); say(true); return;
+    }
+    playBtn.textContent = "Playing";
+    say(false);
+    timer = setInterval(tick, 650);
+  }
+
+  // Anything that moves pauses on hover
+  stage.addEventListener("mouseenter", function () { paused = true; });
+  stage.addEventListener("mouseleave", function () { paused = false; });
+
+  cov.addEventListener("input", function () {
+    covOut.textContent = cov.value + "%";
+    stop(); playBtn.textContent = "Play";
+    newCommunity(); people = people.map(function (s) { return s === 2 ? (Math.random() < cov.value / 100 ? 1 : 0) : s; });
+    draw(); readout.textContent = "Press Play to start.";
+  });
+  playBtn.addEventListener("click", play);
+
+  // ---- 20 runs -----------------------------------------------------------
+  var manyBtn = document.getElementById("sim-many");
+  manyBtn.addEventListener("click", function () {
+    var sizes = [];
+    for (var r = 0; r < 20; r++) {
+      newCommunity();
+      var next; while ((next = step(people))) people = next;
+      sizes.push(total(people));
+    }
+    sizes.sort(function (a, b) { return a - b; });
+    var bars = document.getElementById("sim-many-bars");
+    bars.innerHTML = "";
+    var bw = 400 / 20, top = Math.max(10, sizes[19]);
+    sizes.forEach(function (s, i) {
+      var h = Math.max(1.5, 86 * s / top);
+      var lab = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      lab.setAttribute("x", i * bw + bw / 2); lab.setAttribute("y", 100 - h);
+      lab.setAttribute("class", "lab"); lab.textContent = s;
+      bars.appendChild(lab);
+      var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", i * bw + 3); rect.setAttribute("width", bw - 6);
+      rect.setAttribute("y", 104 - h); rect.setAttribute("height", h);
+      rect.setAttribute("class", "bar");
+      bars.appendChild(rect);
+    });
+    var base = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    base.setAttribute("x1", 0); base.setAttribute("x2", 400); base.setAttribute("y1", 104); base.setAttribute("y2", 104);
+    base.setAttribute("class", "base"); bars.appendChild(base);
+    var spread = sizes.filter(function (s) { return s >= 10; }).length;
+    var median = (sizes[9] + sizes[10]) / 2;
+    bars.setAttribute("aria-label", "Bar chart of people who caught measles in 20 runs, sorted: " + sizes.join(", "));
+    document.getElementById("sim-many-cov").textContent = cov.value + "%";
+    document.getElementById("sim-many-sum").innerHTML =
+      "Measles reached 10 or more people in <strong>" + spread + " of 20</strong> runs. " +
+      "Median: " + median + " people; range " + sizes[0] + " to " + sizes[19] + ".";
+    document.getElementById("sim-many-out").hidden = false;
+    newCommunity(); draw(); readout.textContent = "Press Play to watch one run.";
+  });
+
+  newCommunity(); draw();
+})();
+</script>
+```
+
+## What the model assumes
+
+- **Community:** 200 people who all mix with each other equally. Real communities are larger and uneven, and measles spreads fastest where unvaccinated people are close together.
+- **How contagious measles is:** one case would infect about 15 people in a community with no immunity. Published estimates of this basic reproduction number for measles are often given as 12 to 18, and a systematic review found a wider range than that.
+- **The vaccine:** the Canadian Immunization Guide puts the efficacy of two doses at almost 100%. The model uses 97%, a slightly cautious value, and treats everyone counted as vaccinated as having two doses.
+- **Timing:** each step is one generation of cases, about 12 days apart, the typical gap between one case's rash and the next.
+- **Chance:** who catches measles is random, so the same settings give different results each time. Press "Run 20 times" to see the range.
+
+With measles this contagious, an outbreak usually fades out only when about 95% of people are protected. Try the slider between 85% and 97% to see where that happens in the model.
+
+Technical details are on the [Methods](methods.qmd) page.

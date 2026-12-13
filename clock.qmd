@@ -1,0 +1,100 @@
+---
+title: "The clock"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Key dates for the clock. The live count is worked out in the reader's
+# browser (script at the bottom of the page); the numbers below are the
+# fallback shown if scripts are off, correct as of the last render.
+clock_start <- as.Date("2026-08-08")   # end of 2026 week 31, last outbreak-linked rash onset
+mark_12     <- as.Date("2027-08-08")   # 12 months later
+days_since  <- as.integer(Sys.Date() - clock_start)
+days_left   <- as.integer(mark_12 - Sys.Date())
+pct         <- round(100 * min(days_since / as.integer(mark_12 - clock_start), 1))
+```
+
+To regain measles elimination status, Canada has to show that the measles strain behind the 2024 to 2026 outbreak has not been transmitted for at least 12 consecutive months. It must also submit evidence and a corrective action plan to the Pan American Health Organization (PAHO), whose regional verification commission reviews each country's status at its annual meeting.
+
+```{=html}
+<section class="countdown" id="countdown" aria-labelledby="countdown-title">
+  <p class="countdown-title" id="countdown-title">Time to the 12-month mark, 8 August 2027</p>
+  <div class="flip-row">
+    <div class="flip"><span class="flip-num" id="cd-days">`r days_left`</span><span class="flip-lab">days</span></div>
+    <div class="flip"><span class="flip-num" id="cd-hours">--</span><span class="flip-lab">hours</span></div>
+    <div class="flip"><span class="flip-num" id="cd-mins">--</span><span class="flip-lab">minutes</span></div>
+    <div class="flip"><span class="flip-num" id="cd-secs">--</span><span class="flip-lab">seconds</span></div>
+  </div>
+  <p class="countdown-since"><strong id="clock-days">`r days_since`</strong> days since the last outbreak-linked case</p>
+</section>
+```
+
+```{=html}
+<div class="clock-bar" role="img" aria-label="Progress toward 12 months without outbreak transmission">
+  <div class="clock-fill" id="clock-fill" style="width: `r pct`%"></div>
+</div>
+<p class="clock-bar-labels"><span>8 Aug 2026</span><span id="clock-pct">`r pct`% of the way</span><span>8 Aug 2027</span></p>
+```
+
+## Milestones
+
+::: {.milestones}
+- [Done]{.ms-done} **October 2024.** The outbreak begins.
+- [Done]{.ms-done} **10 November 2025.** PAHO confirms that transmission of the same strain has lasted more than 12 months, and Canada loses elimination status.
+- [Done]{.ms-done} **2 to 8 August 2026.** Rash onset of the last outbreak-linked case (week 31 of 2026). The clock starts at the end of this week.
+- [Done]{.ms-done} **19 October 2026.** PHAC declares the national outbreak over, more than two months after the last outbreak-linked case was reported.
+- [Next]{.ms-next} **About 8 August 2027.** Twelve months with no outbreak-linked transmission, if no new linked case appears.
+- [Later]{.ms-next} **November 2027 (verify).** The earliest annual meeting of PAHO's verification commission after the 12-month mark.
+:::
+
+## How the clock works
+
+- The count runs from the end of the week of the last outbreak-linked rash onset, because PHAC reports rash onset by week, not by day. It may therefore be up to six days behind.
+- It is a count of time, not a prediction. A new case linked to the outbreak strain would restart it. Imported cases that start new, unrelated chains of transmission do not.
+- Reaching 12 months does not restore elimination status by itself: PAHO's commission must review Canada's evidence first. (draft text)
+
+```{=html}
+<script>
+// Countdown to the 12-month mark (local midnight, 8 August 2027) and the
+// days since the clock started (8 August 2026, end of 2026 week 31).
+// Brand rule: anything that moves pauses on hover. The count updates every
+// second with a short flip; hovering the cards pauses it. Readers who ask
+// for reduced motion get a still count, worked out once when the page loads.
+(function () {
+  var mark = new Date(2027, 7, 8), start = new Date(2026, 7, 8);
+  var DAY = 86400000, HOUR = 3600000, MIN = 60000;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var box = document.getElementById("countdown"), paused = false;
+  var els = { d: document.getElementById("cd-days"), h: document.getElementById("cd-hours"), m: document.getElementById("cd-mins"), s: document.getElementById("cd-secs") };
+
+  function set(el, val) {
+    if (el.textContent === String(val)) return;
+    el.textContent = val;
+    if (!reduce) { el.classList.remove("flipping"); void el.offsetWidth; el.classList.add("flipping"); }
+  }
+
+  function update() {
+    if (paused) return;
+    var now = new Date(), left = Math.max(0, mark - now);
+    set(els.d, Math.floor(left / DAY));
+    set(els.h, String(Math.floor((left % DAY) / HOUR)).padStart(2, "0"));
+    set(els.m, String(Math.floor((left % HOUR) / MIN)).padStart(2, "0"));
+    set(els.s, String(Math.floor((left % MIN) / 1000)).padStart(2, "0"));
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var since = Math.round((today - start) / DAY);
+    document.getElementById("clock-days").textContent = since;
+    var pct = Math.min(100, Math.round(100 * since / Math.round((mark - start) / DAY)));
+    document.getElementById("clock-fill").style.width = pct + "%";
+    document.getElementById("clock-pct").textContent = pct + "% of the way";
+  }
+
+  update();
+  if (!reduce) {
+    box.addEventListener("mouseenter", function () { paused = true; });
+    box.addEventListener("mouseleave", function () { paused = false; update(); });
+    setInterval(update, 1000);    // ticks every second while not paused
+  }
+})();
+</script>
+```

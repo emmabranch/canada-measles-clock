@@ -1,0 +1,97 @@
+---
+pagetitle: "Measles in Canada"
+page-layout: article
+toc: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(dplyr)
+weekly <- readr::read_csv("data-raw/derived/weekly_canada.csv", show_col_types = FALSE)
+rates  <- readr::read_csv("data-raw/derived/age_rates.csv", show_col_types = FALSE)
+rt     <- readr::read_csv("data-raw/derived/rt.csv", show_col_types = FALSE)
+latest <- tail(sort(grep("/\\d{4}-\\d{2}-\\d{2}$", list.dirs("data-raw", recursive = FALSE), value = TRUE)), 1)
+demo <- bind_rows(readr::read_csv("data-raw/archive-2025/demographics.csv", show_col_types = FALSE),
+                  readr::read_csv(file.path(latest, "demographics.csv"), show_col_types = FALSE)) |>
+  mutate(count = as.numeric(count))
+vs <- filter(demo, case_characteristics == "Vaccination status")
+n_all   <- sum(weekly$cases)
+pct_unv <- round(100 * sum(vs$count[vs$category == "Unvaccinated"]) / sum(vs$count[vs$category != "Unknown"]))  # known status only
+yr <- readr::read_csv(file.path(latest, "figure3-epi-curve-yearly.csv"), show_col_types = FALSE) |>
+  filter(grepl("^\\d{4}$", Year)) |> group_by(Year) |> summarise(n = sum(as.numeric(Value)))
+n25 <- yr$n[yr$Year == "2025"]; prior <- max(yr$n[as.integer(yr$Year) < 2025])
+prior_yr <- yr$Year[as.integer(yr$Year) < 2025][which.max(yr$n[as.integer(yr$Year) < 2025])]
+clock_start <- as.Date("2026-08-08"); mark <- as.Date("2027-08-08")
+days_since <- as.integer(Sys.Date() - clock_start); days_left <- as.integer(mark - Sys.Date())
+first_below <- rt |> filter(ucl < 1) |> slice(1)
+fmt <- function(x) format(x, big.mark = ",")
+```
+
+<!-- Hero: flat mint (Pop hero style). Title in ink, subtitle in plum. -->
+
+::::: {.hero-full .column-screen}
+
+```{=html}
+<div class="hero-motif hero-motif-wrap"><img src="images/motif.svg" alt=""></div>
+```
+
+:::: {.hero-inner}
+
+[Portfolio project · R · Quarto · surveillance data]{.eyebrow}
+
+# Measles in Canada. [Anatomy of an outbreak, and the 12-month clock.]{.accent}
+
+Canada lost its measles elimination status in November 2025, after more than a year of spread from a single outbreak. This site traces how that outbreak grew, who it affected, and how long until Canada can show 12 months without an outbreak-linked case.
+
+[See the clock](clock.qmd){.btn .btn-accent} [How it was built](methods.qmd){.btn .btn-ghost} [Code on GitHub](https://github.com/emmabranch/canada-measles-clock){.btn .btn-ghost}
+
+::::
+
+:::::
+
+::: {.stat-row .lift}
+:::: {.stat-box}
+[`r fmt(n_all)`]{.num}
+
+[measles cases in Canada since January 2025]{.lab}
+::::
+:::: {.stat-box}
+[[`r days_since`]{#ov-since}]{.num}
+
+[days since the last outbreak-linked case]{.lab}
+::::
+:::: {.stat-box}
+[[`r days_left`]{#ov-left}]{.num}
+
+[days to the 12-month mark, 8 August 2027]{.lab}
+::::
+:::: {.stat-box}
+[`r pct_unv`%]{.num}
+
+[of cases with known status were unvaccinated]{.lab}
+::::
+:::
+
+```{=html}
+<script>
+// Keep the two day counts current between site rebuilds (local time).
+(function () {
+  var day = 864e5, now = new Date(); now.setHours(0, 0, 0, 0);
+  var since = Math.round((now - new Date(2026, 7, 8)) / day);
+  var left  = Math.round((new Date(2027, 7, 8) - now) / day);
+  var a = document.getElementById("ov-since"), b = document.getElementById("ov-left");
+  if (a) a.textContent = since;
+  if (b) b.textContent = Math.max(0, left);
+})();
+</script>
+```
+
+## What this site shows
+
+- **The largest measles outbreak in Canada in decades.** There were `r fmt(n25)` cases in 2025, about `r round(n25 / prior)` times the highest yearly count from 1998 to 2024 (`r prior`, in `r prior_yr`). See [Outbreak](outbreak.qmd).
+- **Most cases were in unvaccinated people, and the youngest had the highest rates.** `r pct_unv`% of cases with known vaccination status were unvaccinated. In 2025, infants under 1 had `r round(rates$rr[rates$group == "Under 1"])` times the rate of adults aged 18 to 54. See [Analysis](analysis.qmd).
+- **The clock is running.** The reproduction number fell below 1 in May 2025, but transmission carried on at a lower level into 2026. The last outbreak-linked case had a rash in early August 2026, so the 12-month mark falls on 8 August 2027. See [The clock](clock.qmd), or [try the simulation](try-it.qmd) to see why high vaccine coverage matters.
+
+![](figures/ribbon.png){fig-alt="Timeline from October 2024 to August 2027. The weekly measles case curve rises from January 2025 to a peak of 419 cases in the week of 27 April 2025, falls through summer 2025, rises again in early 2026, and ends by August 2026. Banners mark the outbreak beginning in October 2024, elimination status lost on 10 November 2025, the last outbreak-linked case in August 2026, the outbreak declared over in October 2026, and the 12-month mark on 8 August 2027. A bar shows how much of the 12-month clock has passed." .column-page}
+

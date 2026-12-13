@@ -1,0 +1,102 @@
+/*-- scss:defaults --*/
+/* Fonts, navbar, headings, links, footer, hero, stat boxes, and buttons come
+   from the shared brand kit (_brand.yml and brand.scss). This file keeps only
+   what is special to this site. */
+
+/*-- scss:rules --*/
+
+/* ---------- Project colours: bright plum and mint, Pop hero style ----------
+   main bright plum #8B1E7E (links, heading bars, charts; on paper 7.0:1, on mint 4.9:1)
+   light orchid #E9A6D6 (fills and chart tints only)
+   pop mint #4FE0B6 (hero fill and chart fills only; ink text 11.4:1, never text on paper) */
+:root {
+  --eb-accent: #8B1E7E;
+  --eb-accent-2: #4FE0B6;
+  --eb-accent-light: #E9A6D6;
+  --eb-pop: #4FE0B6;
+  /* Pop hero style: hero in the pop colour, ink title, plum subtitle, ink button */
+  --eb-hero-shade: 79, 224, 182;
+  --eb-hero-ink: #111111;
+  --eb-hero-accent: var(--eb-accent);
+  --eb-hero-btn: #111111;
+  --eb-hero-btn-ink: #F3EEE3;
+  --eb-hero-btn-shadow: #111111;
+  --eb-stripe: var(--eb-accent);
+}
+
+/* ---------- Hero: flat mint (no background image yet) ---------- */
+.hero-full { background-color: #4FE0B6; }
+
+/* ---------- Stat boxes: plum, ink, orchid, dark plum ---------- */
+.stat-box:nth-child(1) { border-top-color: #8B1E7E; }
+.stat-box:nth-child(2) { border-top-color: #111111; }
+.stat-box:nth-child(3) { border-top-color: #E9A6D6; }
+.stat-box:nth-child(4) { border-top-color: #4A0F43; }
+
+/* ---------- Spacing ---------- */
+h3 { margin-top: 1.8rem; }
+html { scroll-padding-top: 70px; }
+
+/* ---------- Hero badge ----------
+   The beak tip and cape reach the corners of the motif's square. A round
+   <img> clips its own picture to the circle, so the badge is a round <div>
+   instead, with the motif inside it unclipped. */
+.hero-motif-wrap { padding: 16px; }
+.hero-motif-wrap img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 700px) { .hero-motif-wrap { padding: 10px; } }
+
+/* ---------- The clock: progress bar and milestones ---------- */
+.clock-bar { height: 34px; background: #FFFFFF; border: 3px solid #111111; box-shadow: 5px 5px 0 #111111; margin: 0.4rem 0 0.4rem; }
+.clock-fill { height: 100%; background: #8B1E7E; border-right: 3px solid #111111; }
+.clock-bar-labels { display: flex; justify-content: space-between; font-family: "Space Mono", ui-monospace, monospace; font-size: 0.82rem; margin-bottom: 2rem; }
+.milestones ul { list-style: none; padding-left: 0; }
+.milestones li { margin: 0 0 0.7rem; padding-left: 4.6rem; position: relative; }
+.ms-done, .ms-next { position: absolute; left: 0; top: 0.1rem; width: 3.9rem; text-align: center; border: 2px solid #111111;
+  font-family: "Space Mono", ui-monospace, monospace; font-size: 0.72rem; text-transform: uppercase; }
+.ms-done { background: #8B1E7E; color: #FFFFFF; }
+.ms-next { background: #4FE0B6; color: #111111; }
+
+/* ---------- Countdown: flip cards ----------
+   Ink-outlined white cards with plum numbers. Numbers flip briefly when they change; no motion for
+   readers who ask for reduced motion. */
+.countdown { margin: 1.2rem 0 1.6rem; }
+.countdown-title { font-family: "Space Mono", ui-monospace, monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.6rem; }
+.flip-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 480px) { .flip-row { gap: 8px; } .flip-lab { font-size: 0.66rem; } }
+.flip { position: relative; background: #FFFFFF; border: 3px solid #111111; box-shadow: 5px 5px 0 #111111; padding: 0.9rem 0.5rem 0.6rem; text-align: center; overflow: hidden; perspective: 400px; }
+.flip-num { display: block; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(2rem, 7.5vw, 4.2rem); line-height: 1; color: #8B1E7E; font-variant-numeric: tabular-nums; position: relative; z-index: 1; }
+.flip-lab { display: block; font-family: "Space Mono", ui-monospace, monospace; font-size: 0.8rem; text-transform: uppercase; margin-top: 0.5rem; }
+.flip-num.flipping { animation: flip-in 0.45s ease-out; transform-origin: 50% 46%; }
+@keyframes flip-in { from { transform: rotateX(-90deg); } to { transform: rotateX(0deg); } }
+@media (prefers-reduced-motion: reduce) { .flip-num.flipping { animation: none; } }
+.countdown-since { margin: 1.1rem 0 0; font-size: 1.05rem; }
+.countdown-since strong { color: #8B1E7E; font-size: 1.3rem; }
+
+/* ---- Try it: measles spread simulation -------------------------------- */
+.sim { margin: 1.5rem 0 2rem; }
+.sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-bottom: 1rem; }
+.sim-label { font-family: "Space Mono", ui-monospace, monospace; font-size: 0.9rem; text-transform: uppercase; }
+.sim-label strong { color: #8B1E7E; font-size: 1.1rem; }
+#sim-cov { flex: 1 1 220px; accent-color: #8B1E7E; height: 1.6rem; }
+.sim-buttons { display: flex; gap: 0.6rem; }
+.sim-stage { background: #FFFFFF; border: 3px solid #111111; box-shadow: 5px 5px 0 #111111; padding: 10px; }
+#sim-dots { display: block; width: 100%; height: auto; }
+#sim-dots circle { stroke: #111111; stroke-width: 1.6; transition: fill 0.3s; }
+#sim-dots .d-sus { fill: #F3EEE3; }
+#sim-dots .d-vax { fill: #4FE0B6; }
+#sim-dots .d-inf { fill: #8B1E7E; }
+#sim-dots .d-rec { fill: #E9A6D6; }
+@media (prefers-reduced-motion: reduce) { #sim-dots circle { transition: none; } }
+.sim-key { list-style: none; padding: 0; margin: 0.9rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; }
+.sim-key li { display: flex; align-items: center; gap: 0.4rem; }
+.sim-swatch { width: 14px; height: 14px; border-radius: 50%; border: 1.6px solid #111111; display: inline-block; }
+.s-sus { background: #F3EEE3; } .s-vax { background: #4FE0B6; } .s-inf { background: #8B1E7E; } .s-rec { background: #E9A6D6; }
+.sim-readout { margin: 0.9rem 0 0; font-size: 1.05rem; min-height: 1.6em; }
+.sim-readout strong { color: #8B1E7E; }
+.sim-many { margin-top: 1.2rem; padding: 0.9rem 1rem; border: 3px solid #111111; background: #F3EEE3; }
+.sim-many-title { font-family: "Space Mono", ui-monospace, monospace; font-size: 0.8rem; text-transform: uppercase; margin: 0 0 0.5rem; }
+#sim-many-bars { display: block; width: 100%; height: auto; }
+#sim-many-bars .bar { fill: #8B1E7E; stroke: #111111; stroke-width: 1.4; }
+#sim-many-bars .base { stroke: #111111; stroke-width: 2; }
+.sim-many-sum { margin: 0.5rem 0 0; }
+#sim-many-bars .lab { font-family: "Space Mono", ui-monospace, monospace; font-size: 9px; text-anchor: middle; fill: #111111; }

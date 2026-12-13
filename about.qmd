@@ -1,0 +1,16 @@
+---
+title: "About"
+subtitle: "Why this project, and who made it"
+---
+
+## Why measles?
+
+In November 2025, Canada lost the measles elimination status it had held since 1998, after an outbreak that began in New Brunswick in October 2024 spread for more than a year. The outbreak was declared over in October 2026. This project follows how the outbreak grew and ended, who it affected, and how long Canada must go without an outbreak-linked case before it can regain its status. The site is national by design.
+
+## About the author
+
+Emma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. She also runs [Source to Sea Data](https://sourcetoseadata.ca/), a small independent data consultancy. This is a personal project. More projects: [emmabranch.github.io](https://emmabranch.github.io/).
+
+This site is not affiliated with or endorsed by the Public Health Agency of Canada or the Pan American Health Organization. The surveillance data are PHAC's; the analysis and interpretation are mine. Nothing on this site is medical advice. For questions about measles vaccination, see the [Government of Canada's measles page](https://www.canada.ca/en/public-health/services/diseases/measles.html) or ask a health care provider.
+
+This project was made on the territories of the Coast Salish peoples, including the kʷikʷəƛ̓əm (Kwikwetlem) First Nation.

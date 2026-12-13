@@ -1,0 +1,15 @@
+Type: Project
+Title: Measles in Canada: anatomy of an outbreak, and the 12-month clock
+Description: R packages used to download the data, run the analysis, and
+    render the site. Installed by the weekly GitHub Action with
+    r-lib/actions/setup-r-dependencies.
+Imports:
+    dplyr,
+    ggplot2,
+    knitr,
+    ragg,
+    readr,
+    rmarkdown,
+    scales,
+    systemfonts,
+    tidyr

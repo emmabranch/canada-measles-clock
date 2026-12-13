@@ -1,0 +1,254 @@
+[
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "In November 2025, Canada lost the measles elimination status it had held since 1998, after an outbreak that began in New Brunswick in October 2024 spread for more than a year. The outbreak was declared over in October 2026. This project follows how the outbreak grew and ended, who it affected, and how long Canada must go without an outbreak-linked case before it can regain its status. The site is national by design."
+  },
+  {
+    "objectID": "about.html#why-measles",
+    "href": "about.html#why-measles",
+    "title": "About",
+    "section": "",
+    "text": "In November 2025, Canada lost the measles elimination status it had held since 1998, after an outbreak that began in New Brunswick in October 2024 spread for more than a year. The outbreak was declared over in October 2026. This project follows how the outbreak grew and ended, who it affected, and how long Canada must go without an outbreak-linked case before it can regain its status. The site is national by design."
+  },
+  {
+    "objectID": "about.html#about-the-author",
+    "href": "about.html#about-the-author",
+    "title": "About",
+    "section": "About the author",
+    "text": "About the author\nEmma Branch is an epidemiologist and PhD candidate in Population and Public Health at the University of British Columbia. She also runs Source to Sea Data, a small independent data consultancy. This is a personal project. More projects: emmabranch.github.io.\nThis site is not affiliated with or endorsed by the Public Health Agency of Canada or the Pan American Health Organization. The surveillance data are PHAC’s; the analysis and interpretation are mine. Nothing on this site is medical advice. For questions about measles vaccination, see the Government of Canada’s measles page or ask a health care provider.\nThis project was made on the territories of the Coast Salish peoples, including the kʷikʷəƛ̓əm (Kwikwetlem) First Nation."
+  },
+  {
+    "objectID": "limitations.html",
+    "href": "limitations.html",
+    "title": "Limitations",
+    "section": "",
+    "text": "Reported cases are not all cases. Counts include only cases that were diagnosed and reported to public health. Mild cases, and cases in people who did not seek care, are missed, so the true number of infections was higher.\nWeekly counts start in January 2025. The outbreak began in October 2024, but PHAC’s weekly file by rash onset covers 2025 onward. Cases from late 2024 appear only in the annual total for 2024.\nRecent weeks are incomplete. About 49% of a week’s eventual cases are reported one week after it ends, and about 96% after four weeks. Counts for the latest weeks will rise.\nProbable cases. PHAC’s counts include probable cases from 2025. Annual totals before 2025 are confirmed cases only, so the comparison with earlier years slightly favours 2025 and 2026. Confirmed cases alone in 2025 still far exceed any earlier year.\nCase characteristics are national totals. PHAC publishes age, vaccination status, and hospitalization as separate totals, not cross-tabulated. This site cannot show, for example, vaccination status by age group, or hospitalizations by vaccination status.\nNo provincial detail, by design. The site reports Canada as a whole."
+  },
+  {
+    "objectID": "limitations.html#the-data",
+    "href": "limitations.html#the-data",
+    "title": "Limitations",
+    "section": "",
+    "text": "Reported cases are not all cases. Counts include only cases that were diagnosed and reported to public health. Mild cases, and cases in people who did not seek care, are missed, so the true number of infections was higher.\nWeekly counts start in January 2025. The outbreak began in October 2024, but PHAC’s weekly file by rash onset covers 2025 onward. Cases from late 2024 appear only in the annual total for 2024.\nRecent weeks are incomplete. About 49% of a week’s eventual cases are reported one week after it ends, and about 96% after four weeks. Counts for the latest weeks will rise.\nProbable cases. PHAC’s counts include probable cases from 2025. Annual totals before 2025 are confirmed cases only, so the comparison with earlier years slightly favours 2025 and 2026. Confirmed cases alone in 2025 still far exceed any earlier year.\nCase characteristics are national totals. PHAC publishes age, vaccination status, and hospitalization as separate totals, not cross-tabulated. This site cannot show, for example, vaccination status by age group, or hospitalizations by vaccination status.\nNo provincial detail, by design. The site reports Canada as a whole."
+  },
+  {
+    "objectID": "limitations.html#the-analysis",
+    "href": "limitations.html#the-analysis",
+    "title": "Limitations",
+    "section": "The analysis",
+    "text": "The analysis\n\nPopulation coverage is uncertain. The most recent national survey of childhood vaccine coverage is from 2021 and covers 2-year-olds and 7-year-olds only (91.6% and 79.2% vaccinated against measles). There is no national estimate for older children or adults, which is why vaccine effectiveness is shown only as a sensitivity analysis.\nVaccine effectiveness is probably overestimated. The screening method assumes vaccinated and unvaccinated people have the same chance of exposure. In this outbreak, measles spread mostly within close-knit communities with low coverage, which makes vaccination look more protective than it is. Infants too young to be vaccinated are also counted among unvaccinated cases.\nRt depends on the serial interval. The reproduction number uses a published serial interval from household studies, not one measured in this outbreak. A longer serial interval would give higher Rt estimates during growth and lower ones during decline.\nRt treats all cases as local. 146 cases (2.2%) were exposed outside Canada, but PHAC reports this only as an annual total, so these cases could not be removed from the weekly series. Because they are a small share, the effect on Rt is small.\nRt hides geography. A national Rt averages over separate chains of transmission in different provinces. It can be near 1 nationally while one area grows and another shrinks.\nThe nowcast is simple. It assumes reporting delays are the same now as during the outbreak, and it cannot add cases to a week with none reported yet.\nThe simulation is a teaching model. It assumes 200 people who all mix equally, a fixed reproduction number of 15, and 97% vaccine efficacy. Real communities are larger and uneven, and the results should not be read as a forecast for any place."
+  },
+  {
+    "objectID": "limitations.html#the-clock",
+    "href": "limitations.html#the-clock",
+    "title": "Limitations",
+    "section": "The clock",
+    "text": "The clock\n\nThe start date is approximate. PHAC reports the last outbreak-linked case by week of rash onset, so the clock may start up to six days late.\nReaching 12 months is necessary but not sufficient. Re-verification also depends on surveillance evidence and PAHO’s review, which happens at the commission’s annual meeting.\nThe clock can restart. A new case linked to the outbreak strain would restart it. Imported cases that start new, unrelated chains of transmission do not, but a new chain that lasts 12 months would be a separate problem."
+  },
+  {
+    "objectID": "try-it.html",
+    "href": "try-it.html",
+    "title": "Try it",
+    "section": "",
+    "text": "One person with measles arrives in a community of 200 people. Choose how many of them are vaccinated, then press Play to see how far it spreads.\nThis is a simple teaching model, not a forecast. It shows why measles needs very high vaccine coverage to stop spreading; it does not predict what will happen in any real place."
+  },
+  {
+    "objectID": "try-it.html#what-the-model-assumes",
+    "href": "try-it.html#what-the-model-assumes",
+    "title": "Try it",
+    "section": "What the model assumes",
+    "text": "What the model assumes\n\nCommunity: 200 people who all mix with each other equally. Real communities are larger and uneven, and measles spreads fastest where unvaccinated people are close together.\nHow contagious measles is: one case would infect about 15 people in a community with no immunity. Published estimates of this basic reproduction number for measles are often given as 12 to 18, and a systematic review found a wider range than that.\nThe vaccine: the Canadian Immunization Guide puts the efficacy of two doses at almost 100%. The model uses 97%, a slightly cautious value, and treats everyone counted as vaccinated as having two doses.\nTiming: each step is one generation of cases, about 12 days apart, the typical gap between one case’s rash and the next.\nChance: who catches measles is random, so the same settings give different results each time. Press “Run 20 times” to see the range.\n\nWith measles this contagious, an outbreak usually fades out only when about 95% of people are protected. Try the slider between 85% and 97% to see where that happens in the model.\nTechnical details are on the Methods page."
+  },
+  {
+    "objectID": "clock.html",
+    "href": "clock.html",
+    "title": "The clock",
+    "section": "",
+    "text": "To regain measles elimination status, Canada has to show that the measles strain behind the 2024 to 2026 outbreak has not been transmitted for at least 12 consecutive months. It must also submit evidence and a corrective action plan to the Pan American Health Organization (PAHO), whose regional verification commission reviews each country’s status at its annual meeting.\n8 Aug 202635% of the way8 Aug 2027"
+  },
+  {
+    "objectID": "clock.html#milestones",
+    "href": "clock.html#milestones",
+    "title": "The clock",
+    "section": "Milestones",
+    "text": "Milestones\n\n\nDone October 2024. The outbreak begins.\nDone 10 November 2025. PAHO confirms that transmission of the same strain has lasted more than 12 months, and Canada loses elimination status.\nDone 2 to 8 August 2026. Rash onset of the last outbreak-linked case (week 31 of 2026). The clock starts at the end of this week.\nDone 19 October 2026. PHAC declares the national outbreak over, more than two months after the last outbreak-linked case was reported.\nNext About 8 August 2027. Twelve months with no outbreak-linked transmission, if no new linked case appears.\nLater November 2027 (verify). The earliest annual meeting of PAHO’s verification commission after the 12-month mark."
+  },
+  {
+    "objectID": "clock.html#how-the-clock-works",
+    "href": "clock.html#how-the-clock-works",
+    "title": "The clock",
+    "section": "How the clock works",
+    "text": "How the clock works\n\nThe count runs from the end of the week of the last outbreak-linked rash onset, because PHAC reports rash onset by week, not by day. It may therefore be up to six days behind.\nIt is a count of time, not a prediction. A new case linked to the outbreak strain would restart it. Imported cases that start new, unrelated chains of transmission do not.\nReaching 12 months does not restore elimination status by itself: PAHO’s commission must review Canada’s evidence first. (draft text)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Measles in Canada. Anatomy of an outbreak, and the 12-month clock.",
+    "section": "",
+    "text": "Portfolio project · R · Quarto · surveillance data\n\n\nCanada lost its measles elimination status in November 2025, after more than a year of spread from a single outbreak. This site traces how that outbreak grew, who it affected, and how long until Canada can show 12 months without an outbreak-linked case.\nSee the clock How it was built Code on GitHub"
+  },
+  {
+    "objectID": "index.html#what-this-site-shows",
+    "href": "index.html#what-this-site-shows",
+    "title": "Measles in Canada. Anatomy of an outbreak, and the 12-month clock.",
+    "section": "What this site shows",
+    "text": "What this site shows\n\nThe largest measles outbreak in Canada in decades. There were 5,462 cases in 2025, about 7 times the highest yearly count from 1998 to 2024 (752, in 2011). See Outbreak.\nMost cases were in unvaccinated people, and the youngest had the highest rates. 92% of cases with known vaccination status were unvaccinated. In 2025, infants under 1 had 12 times the rate of adults aged 18 to 54. See Analysis.\nThe clock is running. The reproduction number fell below 1 in May 2025, but transmission carried on at a lower level into 2026. The last outbreak-linked case had a rash in early August 2026, so the 12-month mark falls on 8 August 2027. See The clock, or try the simulation to see why high vaccine coverage matters."
+  },
+  {
+    "objectID": "outbreak.html",
+    "href": "outbreak.html",
+    "title": "Outbreak",
+    "section": "",
+    "text": "Between January 2025 and the latest report, 6,591 measles cases were reported in Canada by week of rash onset. The busiest week began 27 April 2025, with 419 cases.\nPHAC’s outbreak summary gives the last outbreak-linked rash onset as week 31 of 2026 (2 to 8 August). The few cases with rash onset after that week were not linked to the outbreak."
+  },
+  {
+    "objectID": "outbreak.html#epidemic-curve",
+    "href": "outbreak.html#epidemic-curve",
+    "title": "Outbreak",
+    "section": "",
+    "text": "Between January 2025 and the latest report, 6,591 measles cases were reported in Canada by week of rash onset. The busiest week began 27 April 2025, with 419 cases.\nPHAC’s outbreak summary gives the last outbreak-linked rash onset as week 31 of 2026 (2 to 8 August). The few cases with rash onset after that week were not linked to the outbreak."
+  },
+  {
+    "objectID": "outbreak.html#who-was-affected",
+    "href": "outbreak.html#who-was-affected",
+    "title": "Outbreak",
+    "section": "Who was affected",
+    "text": "Who was affected\n\nOf the 6,591 people with measles in 2025 and 2026, 5,782 (88%) were unvaccinated. A case count alone cannot show how well the vaccine works, because far more people in Canada are vaccinated than unvaccinated; the Analysis page compares rates instead.\n\n483 people (7%) were admitted to hospital, and 2 deaths were reported."
+  },
+  {
+    "objectID": "outbreak.html#measles-over-time",
+    "href": "outbreak.html#measles-over-time",
+    "title": "Outbreak",
+    "section": "Measles over time",
+    "text": "Measles over time\n\nBefore 2025, the most measles cases reported in any year since 1998 was 752, in 2011. In 2025 there were seven times as many."
+  },
+  {
+    "objectID": "analysis.html",
+    "href": "analysis.html",
+    "title": "Analysis",
+    "section": "",
+    "text": "This page uses population and vaccine coverage estimates from Statistics Canada alongside PHAC’s case counts. All figures are national."
+  },
+  {
+    "objectID": "analysis.html#rates-by-age-group",
+    "href": "analysis.html#rates-by-age-group",
+    "title": "Analysis",
+    "section": "Rates by age group",
+    "text": "Rates by age group\n\nIn 2025, the incidence of measles was highest in infants under 1 year (89.6 per 100,000; 95% CI 80.2 to 99.9), followed by children aged 1 to 4 (72.3 per 100,000). Compared with adults aged 18 to 54, the rate ratio was 12.1 (95% CI 10.7 to 13.6) for infants, 9.7 for children aged 1 to 4, and 5.7 for those aged 5 to 17. The rate in people aged 55 and older, most of whom were born before 1970 and are presumed immune from past infection, was 0.37 per 100,000.\nInfants under 1 are too young for routine measles vaccination in Canada, where the first dose is given at 12 to 15 months, so they depend on the immunity of the people around them.\n\n\n\n\n\n\n\n\n\n\n\nAge group\nCases\nRate per 100,000 (95% CI)\nRate ratio (95% CI)\n\n\n\n\nUnder 1\n330\n89.6 (80.2 to 99.9)\n12.07 (10.72 to 13.60)\n\n\n1 to 4\n1,086\n72.3 (68.0 to 76.7)\n9.73 (9.01 to 10.52)\n\n\n5 to 17\n2,446\n42.4 (40.8 to 44.1)\n5.71 (5.36 to 6.09)\n\n\n18 to 54\n1,538\n7.4 (7.1 to 7.8)\n1 (reference)\n\n\n55 and older\n49\n0.4 (0.3 to 0.5)\n0.05 (0.04 to 0.07)"
+  },
+  {
+    "objectID": "analysis.html#vaccine-effectiveness-a-sensitivity-analysis",
+    "href": "analysis.html#vaccine-effectiveness-a-sensitivity-analysis",
+    "title": "Analysis",
+    "section": "Vaccine effectiveness: a sensitivity analysis",
+    "text": "Vaccine effectiveness: a sensitivity analysis\nThe screening method estimates vaccine effectiveness from two proportions: the share of cases who were vaccinated, and the share of the population who were vaccinated. Of the cases in 2025 and 2026 with known vaccination status, 7.5% had one or more doses.\nNational measles vaccine coverage for all ages is not available. The Childhood National Immunization Coverage Survey reported 91.6% coverage in 2-year-olds and 79.2% in 7-year-olds in 2021, with no estimates for adults. Instead of choosing one value, the estimate is repeated for population coverage from 80% to 95%.\n\nAcross that range, estimated effectiveness of one or more doses was 98.0% (95% CI 97.8% to 98.1%) at 80% coverage and 99.6% (95% CI 99.5% to 99.6%) at 95% coverage. These estimates are illustrative and likely biased upward:\n\nUnvaccinated cases include infants too young to be vaccinated, who are not part of the population the coverage figures describe.\nMeasles spread mostly in close-knit communities with low coverage. When unvaccinated people mix mainly with each other, the screening method overstates effectiveness.\nPHAC reports vaccination status for all ages combined, so the estimate cannot be made for specific age groups.\n\nThe confidence intervals reflect uncertainty in the proportion of cases vaccinated only, not uncertainty in coverage, which the sensitivity range addresses instead. For comparison, the Canadian Immunization Guide puts the efficacy of one dose at 85% to 95% and of two doses at almost 100%."
+  },
+  {
+    "objectID": "analysis.html#reproduction-number-over-time",
+    "href": "analysis.html#reproduction-number-over-time",
+    "title": "Analysis",
+    "section": "Reproduction number over time",
+    "text": "Reproduction number over time\nThe time-varying reproduction number (Rt) is the average number of people each case goes on to infect at a given time. When it stays below 1, an outbreak shrinks. It was estimated from weekly case counts by week of rash onset, using the method of Cori and colleagues (2013) and a measles serial interval of about 12 days. Details are on the Methods page.\n\nRt was above 1 through early 2025, and the upper limit of its 95% credible interval first fell below 1 in the 2-week window ending the week of 11 May 2025. Transmission continued close to the replacement level through autumn 2025 and rose above 1 again between January and February 2026, before falling below 1 in the spring. The brief rise in June 2026 is based on a small cluster of cases, and its credible interval is wide.\nThe earliest estimates, in February 2025, are less reliable, because weekly counts from 2024 are not available to calculate how infectious earlier cases were."
+  },
+  {
+    "objectID": "analysis.html#how-complete-are-the-latest-weeks",
+    "href": "analysis.html#how-complete-are-the-latest-weeks",
+    "title": "Analysis",
+    "section": "How complete are the latest weeks?",
+    "text": "How complete are the latest weeks?\nCases appear in PHAC’s data some time after their rash begins, so the most recent weeks are always undercounted at first. To measure this, 50 archived copies of PHAC’s weekly data (Internet Archive, November 2025 to November 2026) were compared with the latest counts.\n\nOne week after a rash-onset week ended, about 49% of its eventual cases had been reported; after two weeks, 86%; after four weeks, 96%. Dividing the latest four weeks by these shares (a simple nowcast) moves their total from 3 reported cases to about 3.4, a small adjustment because few cases are now being reported. A week with no reported cases stays at zero in this method, so the nowcast cannot detect a new chain of transmission that has not yet been reported. The delays were measured while the outbreak was active and may differ now."
+  },
+  {
+    "objectID": "methods.html",
+    "href": "methods.html",
+    "title": "Methods",
+    "section": "",
+    "text": "Measles cases. Public Health Agency of Canada (PHAC), Measles and rubella weekly monitoring report, Health Infobase. The site uses PHAC’s weekly counts by week of rash onset for Canada as a whole, annual totals from 1998, and case characteristics (age group, vaccination status, hospitalization, deaths, and exposure source) for 2025 and 2026. The 2025 files come from PHAC’s 2025 archive. Data as of PHAC’s update on 7 December 2026 (report week 47 of 2026). The Health Infobase is covered by the Canada.ca terms and conditions, so this site shows analysis only and does not republish PHAC’s tables.\nEarlier versions of PHAC’s weekly data. 50 archived copies of PHAC’s weekly epidemic curve file, saved by the Internet Archive Wayback Machine between November 2025 and November 2026. Used only to measure reporting delay.\nPopulation. Statistics Canada, Table 17-10-0005-01, Population estimates on July 1, by age and gender. Canada, 2025 and 2026, single years of age grouped to match PHAC’s age groups.\nVaccine coverage. Statistics Canada, Table 13-10-0870-01, Vaccine coverage estimates for recommended vaccines in children (Childhood National Immunization Coverage Survey). Canada, measles. Statistics Canada data are used under the Statistics Canada Open Licence.\n\nAll figures on this site are national. Provincial and territorial breakdowns are not shown."
+  },
+  {
+    "objectID": "methods.html#data-sources",
+    "href": "methods.html#data-sources",
+    "title": "Methods",
+    "section": "",
+    "text": "Measles cases. Public Health Agency of Canada (PHAC), Measles and rubella weekly monitoring report, Health Infobase. The site uses PHAC’s weekly counts by week of rash onset for Canada as a whole, annual totals from 1998, and case characteristics (age group, vaccination status, hospitalization, deaths, and exposure source) for 2025 and 2026. The 2025 files come from PHAC’s 2025 archive. Data as of PHAC’s update on 7 December 2026 (report week 47 of 2026). The Health Infobase is covered by the Canada.ca terms and conditions, so this site shows analysis only and does not republish PHAC’s tables.\nEarlier versions of PHAC’s weekly data. 50 archived copies of PHAC’s weekly epidemic curve file, saved by the Internet Archive Wayback Machine between November 2025 and November 2026. Used only to measure reporting delay.\nPopulation. Statistics Canada, Table 17-10-0005-01, Population estimates on July 1, by age and gender. Canada, 2025 and 2026, single years of age grouped to match PHAC’s age groups.\nVaccine coverage. Statistics Canada, Table 13-10-0870-01, Vaccine coverage estimates for recommended vaccines in children (Childhood National Immunization Coverage Survey). Canada, measles. Statistics Canada data are used under the Statistics Canada Open Licence.\n\nAll figures on this site are national. Provincial and territorial breakdowns are not shown."
+  },
+  {
+    "objectID": "methods.html#definitions",
+    "href": "methods.html#definitions",
+    "title": "Methods",
+    "section": "Definitions",
+    "text": "Definitions\n\nCase\n\nA confirmed or probable measles case as reported by PHAC, following the national case definitions. Probable cases are included in PHAC’s counts from 2025; annual totals before 2025 are confirmed cases only.\n\nWeek of rash onset\n\nCases are counted in the epidemiological week their rash began, Sunday to Saturday. Week 1 of 2025 began on 29 December 2024, and week 1 of 2026 began on 4 January 2026.\n\nOutbreak-linked case\n\nA case PHAC links to the outbreak that began in New Brunswick in October 2024, by epidemiological or laboratory evidence.\n\nImported case\n\nA case PHAC reports as exposed outside Canada. There were 146 in 2025 and 2026 combined (2.2% of cases)."
+  },
+  {
+    "objectID": "methods.html#the-12-month-clock",
+    "href": "methods.html#the-12-month-clock",
+    "title": "Methods",
+    "section": "The 12-month clock",
+    "text": "The 12-month clock\n\nRule. A country that has lost measles elimination status can have it re-verified once transmission of the measles strain that caused the outbreak has been interrupted for at least 12 months, with supporting evidence, reviewed by the Pan American Health Organization’s (PAHO) regional verification commission.\nStart of the clock. PHAC’s outbreak summary gives week 31 of 2026 (2 to 8 August 2026) as the rash-onset week of the last outbreak-linked case. The clock on this site starts at the end of that week, 8 August 2026, so the 12-month mark is 8 August 2027. Because PHAC reports by week, the true date of the last case may be up to six days earlier.\nOther dates. Canada lost elimination status on 10 November 2025, when PAHO confirmed more than 12 months of continuous transmission. PHAC declared the national outbreak over on 19 October 2026. The date of the first PAHO commission meeting after the 12-month mark is not yet published (verify)."
+  },
+  {
+    "objectID": "methods.html#statistical-methods",
+    "href": "methods.html#statistical-methods",
+    "title": "Methods",
+    "section": "Statistical methods",
+    "text": "Statistical methods\n\nAge-specific incidence and rate ratios\nIncidence in 2025 is cases per 100,000 population for each age group, using the 1 July 2025 population estimate. 2025 is used because it is the only complete year of the outbreak. 95% confidence intervals are exact Poisson intervals. Rate ratios compare each age group with people aged 18 to 54, with 95% confidence intervals calculated on the log scale:\n\\[\\text{RR} = \\frac{a / N_1}{b / N_0}, \\qquad \\text{SE}(\\log \\text{RR}) = \\sqrt{\\frac{1}{a} + \\frac{1}{b}}\\]\nwhere \\(a\\) and \\(b\\) are case counts and \\(N_1\\) and \\(N_0\\) are populations.\n\n\nVaccine effectiveness (screening method)\n\\[\\text{VE} = 1 - \\frac{\\text{PCV}}{1 - \\text{PCV}} \\times \\frac{1 - \\text{PPV}}{\\text{PPV}}\\]\nPCV is the proportion of cases with known vaccination status who had one or more doses (7.5%, 2025 and 2026). PPV is the proportion of the population vaccinated. No national all-ages estimate of PPV exists, so VE was calculated for each PPV from 80% to 95% as a sensitivity analysis. The 95% confidence intervals use the Wilson interval for PCV and do not include uncertainty in PPV (Farrington 1993).\n\n\nTime-varying reproduction number\nRt was estimated with the method of Cori and colleagues (2013), the method used in the EpiEstim package, written out directly for weekly data. For week \\(t\\), the infectiousness of earlier cases is\n\\[\\Lambda_t = \\sum_{k \\geq 1} I_{t-k} \\, w_k\\]\nwhere \\(I\\) is weekly cases and \\(w_k\\) is the probability that the serial interval falls \\(k\\) weeks later. The serial interval was taken as a gamma distribution with mean 11.9 days and standard deviation 2.6 days, from household data summarized by Vink and colleagues (2014), grouped into weekly bins. Over a 2-week window, Rt has a gamma posterior distribution with shape \\(1 + \\sum I_t\\) and rate \\(1/5 + \\sum \\Lambda_t\\) (a gamma prior with mean 5 and standard deviation 5, the EpiEstim default). Estimates are shown only for windows with at least 12 cases. All cases were treated as locally acquired.\n\n\nReporting delay and nowcast\nFor each archived copy of PHAC’s weekly file, the count for each rash-onset week was compared with the latest count for that week. The delay is the number of whole weeks between the end of the rash-onset week and the date of the archived copy. Completeness at each delay is the sum of counts at that delay divided by the sum of latest counts, pooled across weeks that ended at least 12 weeks before the latest data. The most recent weeks were divided by the completeness for their delay to give a simple nowcast.\n\n\nSimulation on the Try it page\nA Reed-Frost chain binomial model in a closed community of 200 people. In each generation, a susceptible person is infected with probability \\(1 - (1 - p)^{I}\\), where \\(I\\) is the number of infectious people and \\(p = R_0 / (N - 1)\\) with \\(R_0 = 15\\). Infectious people recover after one generation. Vaccinated people are susceptible with probability 0.03 (vaccine efficacy of 97%). One randomly chosen person starts infected."
+  },
+  {
+    "objectID": "methods.html#software",
+    "href": "methods.html#software",
+    "title": "Methods",
+    "section": "Software",
+    "text": "Software\nR 4.6.2, with readr, dplyr, tidyr, ggplot2, and ragg. Site built with Quarto. All code is on GitHub."
+  },
+  {
+    "objectID": "methods.html#references",
+    "href": "methods.html#references",
+    "title": "Methods",
+    "section": "References",
+    "text": "References\n\nCori A, Ferguson NM, Fraser C, Cauchemez S. A new framework and software to estimate time-varying reproduction numbers during epidemics. American Journal of Epidemiology 2013;178(9):1505–1512.\nFarrington CP. Estimation of vaccine effectiveness using the screening method. International Journal of Epidemiology 1993;22(4):742–746.\nGuerra FM, Bolotin S, Lim G, et al. The basic reproduction number (R0) of measles: a systematic review. The Lancet Infectious Diseases 2017;17(12):e420–e428.\nNational Advisory Committee on Immunization. Measles vaccines: Canadian Immunization Guide.\nVink MA, Bootsma MCJ, Wallinga J. Serial intervals of respiratory infectious diseases: a systematic review and analysis. American Journal of Epidemiology 2014;180(9):865–875."
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "Every figure here comes from the analysis on this site, based on Public Health Agency of Canada (PHAC) measles surveillance data as of 7 December 2026. Please name the source and the date with any figure, and link to the page it comes from."
+  },
+  {
+    "objectID": "resources.html#key-numbers",
+    "href": "resources.html#key-numbers",
+    "title": "Resources",
+    "section": "Key numbers",
+    "text": "Key numbers\n\n6,591 measles cases were reported in Canada from January 2025 to the latest report: 5,462 in 2025 and 1,129 in 2026 so far. See Outbreak.\nThe busiest week began 27 April 2025, with 419 cases by week of rash onset.\n92% of cases with known vaccination status were unvaccinated (5,782 of 6,254).\n483 people were admitted to hospital (7% of cases), and 2 deaths were reported.\nInfants under 1 had the highest rate in 2025: 89.6 cases per 100,000, a rate ratio of 12.1 (95% CI 10.7 to 13.6) compared with adults aged 18 to 54. See Analysis.\nCanada lost measles elimination status on 10 November 2025. The last outbreak-linked case had a rash in the week of 2 to 8 August 2026. The 12-month mark is 8 August 2027. See The clock."
+  },
+  {
+    "objectID": "resources.html#terms-in-plain-words",
+    "href": "resources.html#terms-in-plain-words",
+    "title": "Resources",
+    "section": "Terms in plain words",
+    "text": "Terms in plain words\n\nMeasles elimination\n\nNo continuous spread of measles in a country for at least 12 months, with good surveillance. Cases can still happen, usually brought in by travellers, as long as they do not lead to sustained spread.\n\nEndemic\n\nMeasles spreading continuously within a country. Canada lost elimination status because one chain of transmission lasted more than 12 months.\n\nOutbreak-linked case\n\nA case that public health connects to the outbreak, through contact with another case or through laboratory testing of the virus.\n\nProbable case\n\nA case that fits the clinical picture of measles and has a link to a known case or setting, but was not confirmed by a laboratory test.\n\nRash onset\n\nThe day a person’s measles rash began. Counting cases by rash onset shows when people got sick, not when they were reported.\n\nReproduction number (Rt)\n\nThe average number of people each case infects at a given time. Above 1, an outbreak grows; below 1, it shrinks.\n\nRate per 100,000\n\nCases divided by the population of the group, multiplied by 100,000. It allows groups of different sizes to be compared.\n\nRate ratio\n\nHow many times higher one rate is than another. A rate ratio of 12 means a rate 12 times as high.\n\nConfidence interval\n\nThe range of values consistent with the data. Narrow intervals come from large numbers."
+  },
+  {
+    "objectID": "resources.html#things-to-keep-in-mind",
+    "href": "resources.html#things-to-keep-in-mind",
+    "title": "Resources",
+    "section": "Things to keep in mind",
+    "text": "Things to keep in mind\n\nReported cases undercount infections, and the most recent weeks are incomplete.\nThe share unvaccinated is not a measure of how well the vaccine works. It depends on how many people are vaccinated. The Analysis page explains this.\nThe vaccine effectiveness figures are illustrative and probably too high. Please do not report them as an estimate of effectiveness in Canada.\nThe 12-month mark is not the date Canada regains its status. Re-verification also requires PAHO’s review.\nSee Limitations for more."
+  },
+  {
+    "objectID": "resources.html#reusing-this-material",
+    "href": "resources.html#reusing-this-material",
+    "title": "Resources",
+    "section": "Reusing this material",
+    "text": "Reusing this material\n\nCharts and text on this site: free to reuse under CC BY 4.0. Please credit “Emma Branch, Source to Sea Data” and link to the page.\nUnderlying case data: these belong to the Public Health Agency of Canada and are not republished here. The original data are available from PHAC’s Measles and rubella weekly monitoring report, under the Canada.ca terms and conditions.\nPopulation and coverage data: Statistics Canada, under the Statistics Canada Open Licence.\nCode: MIT licence, on GitHub.\n\nSuggested citation: Branch, E. (2026). Measles in Canada: anatomy of an outbreak, and the 12-month clock. Source to Sea Data. https://emmabranch.github.io/canada-measles-clock/"
+  },
+  {
+    "objectID": "resources.html#questions-or-specific-numbers",
+    "href": "resources.html#questions-or-specific-numbers",
+    "title": "Resources",
+    "section": "Questions or specific numbers",
+    "text": "Questions or specific numbers\nIf you need a figure for a particular period, or want to check how something was calculated, email hello@sourcetoseadata.ca."
+  }
+]

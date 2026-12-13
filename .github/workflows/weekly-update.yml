@@ -1,0 +1,76 @@
+# Weekly data update
+#
+# Every Tuesday (and on demand), download the Public Health Agency of Canada's
+# latest measles data, rerun the analysis (R/run_update.R), render the site,
+# and open a pull request with the changes. Nothing is pushed to main: the
+# site only changes when the pull request is reviewed and merged.
+#
+# PHAC's raw files are downloaded at build time and never committed
+# (data-raw/ is git-ignored). The pull request description is the change
+# report: case counts before and after, and what to check before merging.
+#
+# Uses only public data URLs. No secrets are needed.
+
+name: Weekly data update
+
+on:
+  schedule:
+    - cron: "0 14 * * 2"   # 14:00 UTC every Tuesday (PHAC updates on Mondays)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LANG: en_US.UTF-8
+      LC_ALL: en_US.UTF-8
+      # renv.lock is for local use only; the Action installs current package
+      # versions from DESCRIPTION, so renv must not activate here.
+      RENV_CONFIG_AUTOLOADER_ENABLED: false
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Make the brand fonts available to the charts
+        # theme_eb.R looks for the fonts in ~/projects/_brand-kit/fonts
+        run: |
+          mkdir -p ~/projects/_brand-kit/fonts
+          cp fonts/*.ttf ~/projects/_brand-kit/fonts/
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Install R packages listed in DESCRIPTION
+        uses: r-lib/actions/setup-r-dependencies@v2
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.11.9
+
+      - name: Download data and rerun the analysis
+        run: Rscript R/run_update.R
+
+      - name: Render the site
+        run: quarto render --profile ci
+
+      - name: Name this week's update
+        id: week
+        run: echo "label=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: auto/weekly-update
+          delete-branch: true
+          title: "Weekly data update, ${{ steps.week.outputs.label }}"
+          commit-message: "Weekly data update, ${{ steps.week.outputs.label }}"
+          body-path: data-raw/change_report.md

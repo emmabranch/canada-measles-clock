@@ -1,0 +1,73 @@
+---
+title: "Resources"
+subtitle: "Key numbers, plain-language terms, and how to credit"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Key numbers come from the same derived files as the rest of the site
+# (R/site_numbers.R), so they update whenever the analysis is re-run.
+source("R/site_numbers.R")
+```
+
+Every figure here comes from the analysis on this site, based on Public Health Agency of Canada (PHAC) measles surveillance data as of `r dmy(data_date)`. Please name the source and the date with any figure, and link to the page it comes from.
+
+## Key numbers
+
+- **`r fmt(n_all)` measles cases** were reported in Canada from January 2025 to the latest report: `r fmt(n_2025)` in 2025 and `r fmt(n_2026)` in 2026 so far. See [Outbreak](outbreak.qmd).
+- **The busiest week** began `r dmy(peak$week_start)`, with `r peak$cases` cases by week of rash onset.
+- **`r pct_unvax`% of cases** with known vaccination status were unvaccinated (`r fmt(n_unvax)` of `r fmt(n_vstatus)`).
+- **`r fmt(n_hosp)` people** were admitted to hospital (`r round(100 * n_hosp / n_all)`% of cases), and `r n_death` deaths were reported.
+- **Infants under 1 had the highest rate** in 2025: `r f1(r_age("Under 1")$rate)` cases per 100,000, a rate ratio of `r f1(r_age("Under 1")$rr)` (95% CI `r f1(r_age("Under 1")$rr_lcl)` to `r f1(r_age("Under 1")$rr_ucl)`) compared with adults aged 18 to 54. See [Analysis](analysis.qmd).
+- **Canada lost measles elimination status** on 10 November 2025. **The last outbreak-linked case** had a rash in the week of 2 to 8 August 2026. **The 12-month mark** is 8 August 2027. See [The clock](clock.qmd).
+
+## Terms in plain words
+
+Measles elimination
+: No continuous spread of measles in a country for at least 12 months, with good surveillance. Cases can still happen, usually brought in by travellers, as long as they do not lead to sustained spread.
+
+Endemic
+: Measles spreading continuously within a country. Canada lost elimination status because one chain of transmission lasted more than 12 months.
+
+Outbreak-linked case
+: A case that public health connects to the outbreak, through contact with another case or through laboratory testing of the virus.
+
+Probable case
+: A case that fits the clinical picture of measles and has a link to a known case or setting, but was not confirmed by a laboratory test.
+
+Rash onset
+: The day a person's measles rash began. Counting cases by rash onset shows when people got sick, not when they were reported.
+
+Reproduction number (Rt)
+: The average number of people each case infects at a given time. Above 1, an outbreak grows; below 1, it shrinks.
+
+Rate per 100,000
+: Cases divided by the population of the group, multiplied by 100,000. It allows groups of different sizes to be compared.
+
+Rate ratio
+: How many times higher one rate is than another. A rate ratio of 12 means a rate 12 times as high.
+
+Confidence interval
+: The range of values consistent with the data. Narrow intervals come from large numbers.
+
+## Things to keep in mind
+
+- **Reported cases undercount infections,** and the most recent weeks are incomplete.
+- **The share unvaccinated is not a measure of how well the vaccine works.** It depends on how many people are vaccinated. The [Analysis](analysis.qmd) page explains this.
+- **The vaccine effectiveness figures are illustrative** and probably too high. Please do not report them as an estimate of effectiveness in Canada.
+- **The 12-month mark is not the date Canada regains its status.** Re-verification also requires PAHO's review.
+- See [Limitations](limitations.qmd) for more.
+
+## Reusing this material
+
+- **Charts and text on this site:** free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit "Emma Branch, [Source to Sea Data](https://sourcetoseadata.ca)" and link to the page.
+- **Underlying case data:** these belong to the Public Health Agency of Canada and are not republished here. The original data are available from PHAC's [Measles and rubella weekly monitoring report](https://health-infobase.canada.ca/measles-rubella/), under the [Canada.ca terms and conditions](https://www.canada.ca/en/transparency/terms.html).
+- **Population and coverage data:** Statistics Canada, under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence).
+- **Code:** MIT licence, on [GitHub](https://github.com/emmabranch/canada-measles-clock).
+
+**Suggested citation:** Branch, E. (2026). *Measles in Canada: anatomy of an outbreak, and the 12-month clock.* [Source to Sea Data](https://sourcetoseadata.ca). https://emmabranch.github.io/canada-measles-clock/
+
+## Questions or specific numbers
+
+If you need a figure for a particular period, or want to check how something was calculated, email [hello@sourcetoseadata.ca](mailto:hello@sourcetoseadata.ca).

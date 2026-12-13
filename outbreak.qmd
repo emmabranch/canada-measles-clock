@@ -1,0 +1,58 @@
+---
+title: "Outbreak"
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Numbers for this page, calculated from the national weekly series
+# (data-raw/derived/weekly_canada.csv, made by R/02_weekly.R; not in Git).
+suppressPackageStartupMessages(library(dplyr))
+weekly <- readr::read_csv("data-raw/derived/weekly_canada.csv", show_col_types = FALSE)
+peak <- weekly |> slice_max(cases, n = 1, with_ties = FALSE)
+fmt_n <- function(x) format(x, big.mark = ",", trim = TRUE)
+```
+
+## Epidemic curve
+
+![](figures/epicurve.png){fig-alt="Bar chart of weekly measles cases in Canada by week of rash onset from January 2025 to November 2026. Cases rise from February 2025 to a peak of about 420 in one week in late April 2025, fall through the summer, stay between about 20 and 40 a week through late 2025, rise again to about 90 a week in February 2026, and fall to near zero by June 2026. Dashed lines mark 10 November 2025, when Canada lost measles elimination status, and the week of 2 August 2026, the last outbreak-linked case. The most recent four weeks are shaded because counts may still rise."}
+
+Between January 2025 and the latest report, `r fmt_n(sum(weekly$cases))` measles cases were reported in Canada by week of rash onset. The busiest week began `r paste(as.integer(format(peak$week_start, "%d")), format(peak$week_start, "%B %Y"))`, with `r fmt_n(peak$cases)` cases.
+
+PHAC's outbreak summary gives the last outbreak-linked rash onset as week 31 of 2026 (2 to 8 August). The few cases with rash onset after that week were not linked to the outbreak.
+
+```{r}
+#| label: characteristics
+#| include: false
+# Case characteristics for 2025 and 2026 combined, from PHAC's demographics files
+latest <- tail(sort(grep("/\\d{4}-\\d{2}-\\d{2}$", list.dirs("data-raw", recursive = FALSE), value = TRUE)), 1)
+demo <- bind_rows(readr::read_csv("data-raw/archive-2025/demographics.csv", show_col_types = FALSE),
+                  readr::read_csv(file.path(latest, "demographics.csv"), show_col_types = FALSE)) |>
+  mutate(count = as.numeric(count))
+get_n <- function(char, cat = NA) {
+  d <- filter(demo, case_characteristics == char)
+  if (!is.na(cat)) d <- filter(d, category == cat)
+  sum(d$count)
+}
+n_all   <- get_n("Total number of cases")
+n_unvax <- get_n("Vaccination status", "Unvaccinated")
+n_hosp  <- get_n("Hospitalizations", "All")
+n_death <- get_n("Deaths", "All")
+pct <- function(x) round(100 * x / n_all)
+```
+
+## Who was affected
+
+![](figures/waffle_vaccination.png){fig-alt="Waffle chart of 100 squares showing the vaccination status of measles cases in 2025 and 2026, scaled to 100 people: 88 unvaccinated, 3 with one dose, 4 with two or more doses, and 5 unknown."}
+
+Of the `r fmt_n(n_all)` people with measles in 2025 and 2026, `r fmt_n(n_unvax)` (`r pct(n_unvax)`%) were unvaccinated. A case count alone cannot show how well the vaccine works, because far more people in Canada are vaccinated than unvaccinated; the [Analysis](analysis.qmd) page compares rates instead.
+
+![](figures/age_counts.png){fig-alt="Bar chart of measles cases by age group in 2025 and 2026 combined: 387 under 1 year, 1,251 aged 1 to 4, 2,904 aged 5 to 17, 1,953 aged 18 to 54, and 83 aged 55 and older."}
+
+`r fmt_n(n_hosp)` people (`r pct(n_hosp)`%) were admitted to hospital, and `r n_death` deaths were reported.
+
+## Measles over time
+
+![](figures/annual_cases.png){fig-alt="Bar chart of reported measles cases in Canada each year from 1998 to 2026. Most years have fewer than 200 cases. The highest year before 2025 was 2011, with 752 cases. In 2025 there were 5,462 cases, and in 2026 there have been 1,129 so far."}
+
+Before 2025, the most measles cases reported in any year since 1998 was 752, in 2011. In 2025 there were seven times as many.

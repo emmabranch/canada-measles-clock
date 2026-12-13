@@ -1,0 +1,78 @@
+---
+title: "Analysis"
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(dplyr)
+rates <- readr::read_csv("data-raw/derived/age_rates.csv", show_col_types = FALSE)
+ve    <- readr::read_csv("data-raw/derived/ve_sensitivity.csv", show_col_types = FALSE)
+r  <- function(g) rates[rates$group == g, ]
+f1 <- function(x) formatC(x, format = "f", digits = 1)
+ci <- function(l, u, d = 1) paste0(formatC(l, format = "f", digits = d), " to ", formatC(u, format = "f", digits = d))
+pct <- function(x) paste0(formatC(100 * x, format = "f", digits = 1), "%")
+v  <- function(p) ve[abs(ve$ppv - p) < 1e-9, ]
+rt    <- readr::read_csv("data-raw/derived/rt.csv", show_col_types = FALSE)
+delay <- readr::read_csv("data-raw/derived/delay.csv", show_col_types = FALSE)
+nowc  <- readr::read_csv("data-raw/derived/nowcast.csv", show_col_types = FALSE) |> tail(4)
+d  <- function(k) paste0(round(100 * delay$share[delay$delay == k]), "%")
+day_month <- function(x) paste(as.integer(format(x, "%d")), format(x, "%B %Y"))
+first_below <- rt |> filter(ucl < 1) |> slice(1)
+```
+
+This page uses population and vaccine coverage estimates from Statistics Canada alongside PHAC's case counts. All figures are national.
+
+## Rates by age group
+
+![](figures/age_rates.png){fig-alt="Bar chart of measles cases per 100,000 population by age group in Canada in 2025, with 95% confidence intervals: under 1, 89.6; 1 to 4, 72.3; 5 to 17, 42.4; 18 to 54, 7.4; 55 and older, 0.4."}
+
+In 2025, the incidence of measles was highest in infants under 1 year (`r f1(r("Under 1")$rate)` per 100,000; 95% CI `r ci(r("Under 1")$rate_lcl, r("Under 1")$rate_ucl)`), followed by children aged 1 to 4 (`r f1(r("1 to 4")$rate)` per 100,000). Compared with adults aged 18 to 54, the rate ratio was `r f1(r("Under 1")$rr)` (95% CI `r ci(r("Under 1")$rr_lcl, r("Under 1")$rr_ucl)`) for infants, `r f1(r("1 to 4")$rr)` for children aged 1 to 4, and `r f1(r("5 to 17")$rr)` for those aged 5 to 17. The rate in people aged 55 and older, most of whom were born before 1970 and are presumed immune from past infection, was `r formatC(r("55 and older")$rate, format = "f", digits = 2)` per 100,000.
+
+Infants under 1 are too young for routine measles vaccination in Canada, where the first dose is given at 12 to 15 months, so they depend on the immunity of the people around them.
+
+```{r}
+#| label: rate-table
+rates |>
+  transmute(`Age group` = group,
+            Cases = format(cases, big.mark = ","),
+            `Rate per 100,000 (95% CI)` = paste0(f1(rate), " (", ci(rate_lcl, rate_ucl), ")"),
+            `Rate ratio (95% CI)` = ifelse(is.na(rr_lcl), "1 (reference)",
+                                           paste0(formatC(rr, format = "f", digits = 2), " (",
+                                                  ci(rr_lcl, rr_ucl, 2), ")"))) |>
+  knitr::kable(align = "lrrr")
+```
+
+## Vaccine effectiveness: a sensitivity analysis
+
+The screening method estimates vaccine effectiveness from two proportions: the share of cases who were vaccinated, and the share of the population who were vaccinated. Of the cases in 2025 and 2026 with known vaccination status, 7.5% had one or more doses.
+
+National measles vaccine coverage for all ages is not available. The Childhood National Immunization Coverage Survey reported 91.6% coverage in 2-year-olds and 79.2% in 7-year-olds in 2021, with no estimates for adults. Instead of choosing one value, the estimate is repeated for population coverage from 80% to 95%.
+
+![](figures/ve_sensitivity.png){fig-alt="Line chart of estimated vaccine effectiveness against measles as assumed population coverage rises from 80% to 95%. The estimate rises from about 98.0% to 99.6%, with a narrow confidence band."}
+
+Across that range, estimated effectiveness of one or more doses was `r pct(v(0.80)$ve)` (95% CI `r pct(v(0.80)$ve_lcl)` to `r pct(v(0.80)$ve_ucl)`) at 80% coverage and `r pct(v(0.95)$ve)` (95% CI `r pct(v(0.95)$ve_lcl)` to `r pct(v(0.95)$ve_ucl)`) at 95% coverage. These estimates are illustrative and likely biased upward:
+
+- Unvaccinated cases include infants too young to be vaccinated, who are not part of the population the coverage figures describe.
+- Measles spread mostly in close-knit communities with low coverage. When unvaccinated people mix mainly with each other, the screening method overstates effectiveness.
+- PHAC reports vaccination status for all ages combined, so the estimate cannot be made for specific age groups.
+
+The confidence intervals reflect uncertainty in the proportion of cases vaccinated only, not uncertainty in coverage, which the sensitivity range addresses instead. For comparison, the Canadian Immunization Guide puts the efficacy of one dose at 85% to 95% and of two doses at almost 100%.
+
+## Reproduction number over time
+
+The time-varying reproduction number (Rt) is the average number of people each case goes on to infect at a given time. When it stays below 1, an outbreak shrinks. It was estimated from weekly case counts by week of rash onset, using the method of Cori and colleagues (2013) and a measles serial interval of about 12 days. Details are on the [Methods](methods.qmd) page.
+
+![](figures/rt.png){fig-alt="Line chart of the estimated reproduction number for measles in Canada by week, from February 2025 to July 2026, with a 95% credible interval. It is above 1 until early May 2025, mostly below 1 through summer 2025, near or above 1 from October 2025 to February 2026, and below 1 from spring 2026, apart from a brief, uncertain rise in June 2026."}
+
+Rt was above 1 through early 2025, and the upper limit of its 95% credible interval first fell below 1 in the 2-week window ending the week of `r day_month(first_below$week_start)`. Transmission continued close to the replacement level through autumn 2025 and rose above 1 again between January and February 2026, before falling below 1 in the spring. The brief rise in June 2026 is based on a small cluster of cases, and its credible interval is wide.
+
+The earliest estimates, in February 2025, are less reliable, because weekly counts from 2024 are not available to calculate how infectious earlier cases were.
+
+## How complete are the latest weeks?
+
+Cases appear in PHAC's data some time after their rash begins, so the most recent weeks are always undercounted at first. To measure this, `r sum(file.exists(list.files("data-raw/wayback", full.names = TRUE)))` archived copies of PHAC's weekly data (Internet Archive, November 2025 to November 2026) were compared with the latest counts.
+
+![](figures/delay.png){fig-alt="Bar chart of the share of each week's eventual measles cases already reported, by weeks after the end of the rash-onset week: 0% at 0 weeks, 49% at 1 week, 86% at 2 weeks, 93% at 3 weeks, 96% at 4 weeks, and 97% to 99% from 5 to 8 weeks."}
+
+One week after a rash-onset week ended, about `r d(1)` of its eventual cases had been reported; after two weeks, `r d(2)`; after four weeks, `r d(4)`. Dividing the latest four weeks by these shares (a simple nowcast) moves their total from `r sum(nowc$cases)` reported cases to about `r formatC(sum(nowc$nowcast), format = "f", digits = 1)`, a small adjustment because few cases are now being reported. A week with no reported cases stays at zero in this method, so the nowcast cannot detect a new chain of transmission that has not yet been reported. The delays were measured while the outbreak was active and may differ now.
