@@ -28,7 +28,7 @@ first_below <- rt |> filter(ucl < 1) |> slice(1)
 fmt <- function(x) format(x, big.mark = ",")
 ```
 
-<!-- Hero: flat mint (Pop hero style). Title in ink, subtitle in plum. -->
+<!-- Hero: mint with weekly case stripes (Pop hero style). Title in ink, subtitle in plum. -->
 
 ::::: {.hero-full .column-screen}
 

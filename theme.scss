@@ -24,8 +24,45 @@
   --eb-stripe: var(--eb-accent);
 }
 
-/* ---------- Hero: flat mint (no background image yet) ---------- */
-.hero-full { background-color: #4FE0B6; }
+/* ---------- Hero: weekly case stripes on mint ----------
+   Stripes: figures/hero_stripes.png (R/09_hero_stripes.R), one per week from
+   January 2025, mint for quiet weeks and plum for the busiest. The whole
+   series sits in the right third, so the spring 2025 peak is not hidden behind
+   the words; a short mint fade softens its left edge. */
+.hero-full {
+  background-color: #4FE0B6;
+  background-image: url('figures/hero_stripes.png');
+  background-size: 36% 100%;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+.hero-full::before {
+  background: linear-gradient(90deg, rgba(var(--eb-hero-shade), 1) 0%, rgba(var(--eb-hero-shade), 1) 63%,
+                              rgba(var(--eb-hero-shade), 0) 68%);
+}
+/* Keep the words clear of the stripes on mid-width screens: each line of the
+   hero ends before the stripes start (about 62% of the frame's width) */
+@media (min-width: 901px) {
+  .hero-full .hero-inner > * { max-width: calc(62vw - 108px); }
+}
+/* Phones and narrow windows: the stripes become a band across the top */
+@media (max-width: 900px) {
+  .hero-full { background-size: 100% 22px; background-position: center top; }
+  .hero-full::before { background: none; }
+}
+
+/* ---------- Navbar: keep each label on one line ----------
+   Nine tabs plus the title: tighten the tabs on mid-width screens so the
+   full title still fits (as on the white Christmas site). */
+.navbar .nav-link { white-space: nowrap; }
+@media (min-width: 992px) and (max-width: 1400px) {
+  .navbar .nav-link { padding-left: 0.4rem !important; padding-right: 0.4rem !important; font-size: 0.92rem; }
+  .navbar-title { white-space: nowrap; }
+}
+@media (min-width: 992px) and (max-width: 1200px) {
+  .navbar-title { font-size: 0.95rem !important; }
+  .navbar .nav-link { padding-left: 0.3rem !important; padding-right: 0.3rem !important; font-size: 0.85rem; }
+}
 
 /* ---------- Stat boxes: plum, ink, orchid, dark plum ---------- */
 .stat-box:nth-child(1) { border-top-color: #8B1E7E; }

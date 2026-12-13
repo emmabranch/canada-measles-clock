@@ -40,7 +40,7 @@ Requires R (4.3 or later) with dplyr, tidyr, readr, ggplot2, ragg, systemfonts, 
 In Terminal, from the project folder:
 
 ```bash
-Rscript R/run_update.R   # downloads the data and runs R/01_download.R to R/08_ribbon.R in order
+Rscript R/run_update.R   # downloads the data and runs R/01_download.R to R/09_hero_stripes.R in order
 quarto render
 ```
 

@@ -13,7 +13,8 @@ scripts <- c("R/01_download.R",      # PHAC files and archived copies
              "R/05_denominators.R",  # Statistics Canada population and coverage
              "R/06_analysis.R",      # rates, rate ratios, vaccine effectiveness
              "R/07_rt_nowcast.R",    # Rt, reporting delay, nowcast
-             "R/08_ribbon.R")        # the outbreak in one picture
+             "R/08_ribbon.R",        # the outbreak in one picture
+             "R/09_hero_stripes.R")  # home page hero stripes
 for (s in scripts) {
   message("---- ", s)
   source(s, local = new.env())
