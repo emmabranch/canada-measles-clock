@@ -50,6 +50,8 @@ jobs:
 
       - name: Install R packages listed in DESCRIPTION
         uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          dependencies: '"hard"'
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2

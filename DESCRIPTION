@@ -1,8 +1,11 @@
 Type: Project
+Package: canadameaslesclock
 Title: Measles in Canada: anatomy of an outbreak, and the 12-month clock
+Version: 1.0.0
 Description: R packages used to download the data, run the analysis, and
     render the site. Installed by the weekly GitHub Action with
     r-lib/actions/setup-r-dependencies.
+License: MIT + file LICENSE
 Imports:
     dplyr,
     ggplot2,
